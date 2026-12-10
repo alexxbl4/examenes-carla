@@ -18,6 +18,18 @@ Los datos se guardan en Supabase (proyecto «Cuentas», esquema `planning`). La 
 
 La primera vez que se abre en cada dispositivo pide el código de acceso. En iPhone y iPad la app de la pantalla de inicio guarda sus datos aparte de Safari, así que hay que escribir el código dentro de la app una vez.
 
+## Carrera
+
+En la pestaña **Carrera** se apuntan las asignaturas de cada curso y cuatrimestre con sus créditos y las notas de trabajos y exámenes (cada una con su peso). La app calcula la nota de cada asignatura, lo que falta para aprobar, la media del expediente (ponderada por créditos de las aprobadas) y los créditos superados sobre el total (240 por defecto, se cambia en Ajustes).
+
+## Avisos en el móvil
+
+En **Ajustes (⋮) → Avisos en el móvil → Activar avisos**. En iPhone y iPad solo funciona con la app añadida a la pantalla de inicio (iOS 16.4 o posterior). Los envía la función `planning-carla-push` de Supabase, que se ejecuta cada hora (tarea programada `planning-carla-avisos`):
+
+- Resumen de las tareas del día, a la hora elegida.
+- Exámenes y entregas: 7, 3 y 1 día antes y el mismo día.
+- Recordatorio por la noche si quedan tareas del día sin marcar.
+
 ## Actualizar la app
 
 Si cambias `index.html`, sube también el número de versión de `CACHE` en `sw.js` (por ejemplo `planning-carla-v2`) para que los móviles descarguen la versión nueva.

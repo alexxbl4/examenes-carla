@@ -1,6 +1,6 @@
 // Service worker: guarda la app para que abra rápido y funcione sin conexión.
 // Si cambias index.html, sube el número de versión para que el móvil coja la nueva.
-const CACHE = 'planning-carla-v2';
+const CACHE = 'planning-carla-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 
 self.addEventListener('install', e => {
